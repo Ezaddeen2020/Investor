@@ -1,0 +1,31 @@
+.footer {
+  padding-block: 32px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.grid h2 {
+  font-size: 1.05rem;
+}
+
+.grid h3 {
+  font-size: 0.9rem;
+}
+
+.grid p {
+  color: #aab5bf;
+}
+
+@media (max-width: 820px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

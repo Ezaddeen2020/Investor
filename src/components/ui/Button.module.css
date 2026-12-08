@@ -1,0 +1,43 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px 28px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 700;
+  transition: filter 0.15s;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.primary {
+  background: var(--navy);
+  color: #fff;
+}
+
+.outline {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.gold {
+  background: var(--gold-light);
+  color: var(--navy);
+}
+
+.ghostLight {
+  border-color: rgb(255 255 255 / 0.5);
+  color: #fff;
+}
+
+.soft {
+  background: var(--tint);
+  color: var(--navy);
+}

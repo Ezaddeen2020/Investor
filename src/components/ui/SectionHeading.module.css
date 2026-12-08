@@ -1,0 +1,12 @@
+.heading {
+  margin-bottom: 24px;
+}
+
+.heading h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+}
+
+.heading p {
+  color: var(--muted);
+}

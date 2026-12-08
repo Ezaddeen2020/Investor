@@ -1,0 +1,21 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px var(--gutter);
+  background: var(--ink);
+  color: #c9d1d8;
+  font-size: 0.8rem;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badges span {
+  padding-inline: 10px;
+  border: 1px dashed rgb(255 255 255 / 0.3);
+  border-radius: 6px;
+}

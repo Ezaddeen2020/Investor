@@ -1,0 +1,40 @@
+.stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: -48px;
+  padding-block: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stats div {
+  padding-inline: 12px;
+}
+
+.stats div + div {
+  border-inline-start: 1px solid var(--border);
+}
+
+.stats strong {
+  display: block;
+  font-size: 1.75rem;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+
+  .stats div:nth-child(3) {
+    border: 0;
+  }
+}

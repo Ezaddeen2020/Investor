@@ -1,0 +1,57 @@
+.stack { display: grid; gap: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 24px; }
+.between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+.small { font-size: 0.875rem; }
+.big { font-size: 1.35rem; font-weight: 700; }
+.link { color: var(--blue); font-weight: 700; }
+.cards2, .cards3, .cards4 { display: grid; gap: 14px; }
+.cards2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.activity, .product { display: grid; align-content: start; gap: 6px; padding: 14px; }
+.activity h2 { font-size: 1.1rem; }
+.activity strong { font-size: 1.25rem; }
+.activity small, .product small { color: var(--muted); }
+.product h3 { min-height: 3.4em; color: var(--blue); font-size: 0.95rem; }
+.product s { color: var(--muted); font-size: 0.75rem; }
+.selected { border: 2px solid var(--navy); }
+.art { position: relative; display: grid; place-items: center; min-height: 130px; border-radius: var(--radius-sm); background: var(--tint); color: var(--navy); }
+.art em { position: absolute; top: 8px; inset-inline-end: 8px; padding-inline: 10px; border-radius: 99px; background: var(--gold); font-size: 0.75rem; font-style: normal; font-weight: 700; }
+.highlight { background: var(--tint); font-weight: 700; }
+.range { display: grid; gap: 4px; color: var(--muted); font-size: 0.85rem; }
+.range strong { color: var(--ink); font-size: 1.6rem; }
+.range input { accent-color: var(--blue); }
+.tab { display: grid; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); text-align: start; }
+.tab[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.input { width: 100%; min-height: 46px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; }
+.list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.list small { display: block; color: var(--muted); }
+.remove { border: 0; background: none; color: var(--danger); font-size: 1.2rem; }
+.fit { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.fit dl { flex: 1; min-width: 150px; font-size: 0.85rem; }
+.fit dl div { display: flex; justify-content: space-between; gap: 10px; }
+.fit dd { font-weight: 700; }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; height: 140px; }
+.bars div { display: flex; flex-direction: column; justify-content: end; align-items: center; }
+.bars span { width: 70%; border-radius: 6px 6px 0 0; }
+.bars small { font-size: 0.65rem; }
+.stepper { display: flex; align-items: center; gap: 14px; }
+.stepper button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font-size: 1.2rem; }
+.dimmed { opacity: 0.45; }
+
+@media (max-width: 720px) {
+  .cards2, .cards3 { grid-template-columns: minmax(0, 1fr); }
+  .cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.chartTable { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 14px; }
+@media (max-width: 900px) { .chartTable { grid-template-columns: minmax(0, 1fr); } }
+
+.search { display: flex; gap: 10px; }
+.art img { width: 100%; height: 130px; object-fit: contain; border-radius: var(--radius-sm); background: #fff; }
+.product h3 { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; max-height: 3.4em; }
+.quantity { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.quantity button { width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.retry { border: 0; background: none; color: var(--blue); font-weight: 700; text-decoration: underline; }
+.skeleton { min-height: 300px; background: var(--tint); }

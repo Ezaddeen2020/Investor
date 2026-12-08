@@ -1,0 +1,5 @@
+.scroll { overflow-x: auto; }
+.gantt { min-width: 620px; }
+.row { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 10px; padding-block: 7px; border-bottom: 1px solid var(--border); font-size: 0.8rem; }
+.weeks { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); text-align: center; }
+.bar { height: 14px; border-radius: 99px; }
