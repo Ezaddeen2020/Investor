@@ -13,14 +13,13 @@ import final from "./Final.module.css";
 import styles from "./steps.module.css";
 
 export function FinalStep() {
-  const { city, property, activity, budget, setBudget, seats, applySeats, setup, setSetup, totals, costItems, excludedIds } = useProject();
-  const [form, setForm] = useState({ budget, seats, workers: setup.workers });
+  const { project, city, property, budget, setBudget, seats, applySeats, setup, totals, costItems, excludedIds } = useProject();
+  const [form, setForm] = useState({ budget, seats });
 
   const apply = (event: React.FormEvent) => {
     event.preventDefault();
     setBudget(form.budget);
-    applySeats(form.seats);
-    setSetup({ ...setup, workers: form.workers });
+    if (project.seats) applySeats(form.seats);
   };
 
   const rows = budgetRows(totals, costItems);
@@ -38,14 +37,14 @@ export function FinalStep() {
   const fixed = [
     { label: "المدينة", value: city },
     { label: "الحي", value: property.district },
-    { label: "نوع النشاط", value: activity.name },
+    { label: "نوع النشاط", value: project.name },
     { label: "المساحة", value: `${property.area} م²` },
     { label: "موعد الافتتاح", value: "20 فبراير 2027" },
+    { label: "عدد العاملين", value: String(setup.workers) },
   ];
   const editable = [
     { key: "budget", label: "الميزانية (ر.س)", min: 1 },
-    { key: "seats", label: "عدد المقاعد", min: 4 },
-    { key: "workers", label: "عدد العاملين", min: 1 },
+    ...(project.seats ? [{ key: "seats", label: "عدد المقاعد", min: 4 } as const] : []),
   ] as const;
 
   return (
@@ -74,22 +73,22 @@ export function FinalStep() {
           ))}
           <Button type="submit">تخصيص الخطة النهائية</Button>
         </form>
-        <Note><b>أثر المقاعد:</b> {seats} مقعداً تعني {Math.ceil(seats / 4)} طاولات و{seats} كرسياً، وتتحدّث الكميات والميزانية عند التخصيص.</Note>
+        {project.seats && <Note><b>أثر المقاعد:</b> {seats} مقعداً تعني {Math.ceil(seats / 4)} طاولات و{seats} كرسياً، وتتحدّث التقديرات عند التخصيص.</Note>}
       </Card>
 
       <Card className={styles.stack}>
         <div className={styles.between}>
           <div>
             <small className={styles.muted}>الخطة النهائية · رقم المرجع MS-2026-00412 (مثال)</small>
-            <h2>{activity.nameAr} · {property.district} · {city}</h2>
+            <h2>{project.name} · {property.district} · {city}</h2>
           </div>
           <span className={final.qr}>رمز التحقق</span>
         </div>
         <div className={styles.cards4}>
           <Stat label="رأس المال المطلوب" value={formatSAR(totals.total)} />
           <Stat label="الافتتاح المتوقع" value="20 فبراير 2027" />
-          <Stat label="الاسترداد التقديري" value="14 شهراً" />
-          <Stat label="الجاهزية" value="82%" color="var(--blue)" />
+          <Stat label="الاسترداد التقديري" value={project.id === "cafe" ? "14 شهراً" : "—"} />
+          <Stat label="الجاهزية" value={project.id === "cafe" ? "82%" : "—"} color="var(--blue)" />
         </div>
         <div className={final.summary}>
           <Donut segments={summary.map((r) => ({ value: r.amount, color: r.color }))}>
@@ -106,9 +105,9 @@ export function FinalStep() {
           </ul>
           <Note>
             <b>ملخص القرارات</b><br />
-            النشاط: {activity.name}<br />
+            النشاط: {project.name}<br />
             الموقع: محل {property.area} م² · {property.district}<br />
-            المقاعد: {seats} · العاملون: {setup.workers}<br />
+            {project.seats ? `المقاعد: ${seats} · ` : ""}العاملون: {setup.workers}<br />
             التراخيص: 7 · المدة 7 – 10 أيام
           </Note>
         </div>

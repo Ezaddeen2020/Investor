@@ -2,7 +2,7 @@ import styles from "./Stats.module.css";
 
 const stats = [
   { value: "8", label: "خطوات من الفكرة إلى الخطة" },
-  { value: "3", label: "أنشطة: Café · Specialty · QSR" },
+  { value: "3", label: "مشاريع: مقهى · مطعم · صالون" },
   { value: "300+", label: "معدة ومنتج بأسعار المتاجر" },
   { value: "120+", label: "بند تكلفة محسوب" },
 ];

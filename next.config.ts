@@ -9,7 +9,11 @@ const nextConfig: NextConfig = {
   turbopack: { root: __dirname },
   // رابط "رحلة المشروع" يفتح خطوة متطلبات المشروع
   async redirects() {
-    return [{ source: "/journey", destination: "/journey/requirements", permanent: false }];
+    return [
+      { source: "/journey", destination: "/journey/requirements", permanent: false },
+      // التأسيس الحكومي صار جزءاً من الخطوة 1
+      { source: "/journey/government", destination: "/journey/discover", permanent: false },
+    ];
   },
 };
 

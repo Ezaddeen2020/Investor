@@ -13,8 +13,3 @@ export const timeline = [
   { task: "الافتتاح", start: 8, length: 1, color: "var(--danger)" },
 ];
 
-export const hiring = [
-  { role: "باريستا", count: 2, salary: 4000 },
-  { role: "كاشير", count: 1, salary: 3000 },
-  { role: "مساعد وخدمة", count: 1, salary: 3000 },
-];

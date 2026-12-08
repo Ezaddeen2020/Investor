@@ -1,5 +1,5 @@
-import type { BusinessSetup, CostItem, GovFee, LeaseTerms, Property, Quantities, Selections } from "@/types";
-import { allRequirements } from "@/data/requirements";
+import type { BusinessSetup, CostItem, EquipmentCart, GovFee, LeaseTerms, Property } from "@/types";
+import { requirementsOf, type ProjectTemplate } from "@/data/projects";
 import { formatNumber } from "./format";
 
 export const sum = <T>(items: T[], pick: (item: T) => number) =>
@@ -55,8 +55,7 @@ export function governmentFees(setup: BusinessSetup, area: number): GovFee[] {
 }
 
 export function buildCostItems(
-  property: Property, terms: LeaseTerms, setup: BusinessSetup,
-  selections: Selections, quantities: Quantities,
+  project: ProjectTemplate, property: Property, terms: LeaseTerms, setup: BusinessSetup, cart: EquipmentCart,
 ): CostItem[] {
   const extra = propertyCosts(property, terms);
   const item = (
@@ -64,17 +63,16 @@ export function buildCostItems(
     amount: number, confidence: CostItem["confidence"] = "estimated",
   ): CostItem => ({ id, category, name, detail, amount, confidence });
 
-  const equipment: CostItem[] = allRequirements.flatMap((r) => {
-    const chosen = selections[r.id];
-    if (!chosen) return [];
-    const quantity = quantities[r.id];
-    return item(
-      `equipment-${r.id}`, "equipment", chosen.name,
-      `${r.name} · ${chosen.store} · ${quantity} × ${formatNumber(chosen.price)} ر.س`,
-      Math.round(chosen.price * quantity * 100) / 100,
-      "confirmed",
-    );
-  });
+  const equipment: CostItem[] = requirementsOf(project).flatMap((r) =>
+    (cart[r.id] ?? []).map((line) =>
+      item(
+        `equipment-${r.id}-${line.item.id}`, "equipment", line.item.name,
+        `${r.name} · ${line.item.store} · ${line.quantity} × ${formatNumber(line.item.price)} ر.س`,
+        Math.round(line.item.price * line.quantity * 100) / 100,
+        "confirmed",
+      ),
+    ),
+  );
 
   return [
     ...governmentFees(setup, property.area).map((f) =>
@@ -86,13 +84,8 @@ export function buildCostItems(
     item("registration", "property", "رسوم توثيق عقد الإيجار", "رسم ثابت", extra.registration),
     item("utilities", "property", "تأمين الخدمات والمرافق", "كهرباء ومياه · قابل للاسترداد", extra.utilities),
     ...equipment,
-    item("design", "fitout", "تصميم وديكور داخلي", "تقدير حسب المساحة", 18000),
-    item("mep", "fitout", "كهرباء وسباكة وتكييف", "أعمال الموقع", 14000),
-    item("carpentry", "fitout", "نجارة وكاونتر الخدمة", "تقدير", 9000),
-    item("identity", "fitout", "هوية بصرية ولوحات داخلية", "تقدير", 4000),
-    item("reserve", "preopening", "احتياطي تشغيلي (3 أشهر)", "رواتب وإيجار وخدمات", 30000),
-    item("materials", "preopening", "مواد خام أولية", "بن ومواد التحضير", 12000),
-    item("marketing", "preopening", "تسويق الافتتاح", "حملة رقمية وعروض", 8000),
+    ...project.fitout.map((c) => item(c.id, "fitout", c.name, c.detail, c.amount)),
+    ...project.preopening.map((c) => item(c.id, "preopening", c.name, c.detail, c.amount)),
   ];
 }
 

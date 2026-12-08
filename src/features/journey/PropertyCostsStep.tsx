@@ -30,7 +30,7 @@ export function PropertyCostsStep() {
 
   const aside = (
     <CostPanel title="تكاليف العقار الإضافية" amount={costs.extras} hint={`قابل للاسترداد منها ${formatSAR(costs.refundable)}`}>
-      <CostBox title="التكلفة التراكمية للمشروع" amount={totals.equipment + totals.rent + totals.property} budget={budget} />
+      <CostBox title="التكلفة التراكمية للمشروع" amount={totals.government + totals.equipment + totals.rent + totals.property} budget={budget} />
       <Rows items={[
         { label: "الإيجار السنوي", value: property.annualRent },
         { label: "تأمين الإيجار", value: costs.deposit },
@@ -43,7 +43,7 @@ export function PropertyCostsStep() {
   );
 
   return (
-    <JourneyShell step={3} eyebrow="الخطوة 3 من 8 · تكاليف العقار والموقع" title="العقار والموقع · حاسبة التكاليف" subtitle="ما ستدفعه فعلياً عند توقيع عقد الإيجار، وما هو قابل للاسترداد" aside={aside}>
+    <JourneyShell step={4} eyebrow="الخطوة 4 من 8 · تكاليف العقار والموقع" title="العقار والموقع · حاسبة التكاليف" subtitle="ما ستدفعه فعلياً عند توقيع عقد الإيجار، وما هو قابل للاسترداد" aside={aside}>
       <Card className={styles.between}>
         <div>
           <small className={styles.muted}>المحل المختار · حي {property.district}</small>

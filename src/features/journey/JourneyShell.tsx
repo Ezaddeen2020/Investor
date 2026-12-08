@@ -18,7 +18,7 @@ type Props = {
 };
 
 export function JourneyShell({ step, title, subtitle, eyebrow, aside, children }: Props) {
-  const { activity, city } = useProject();
+  const { project, city } = useProject();
   const done = step - 1;
 
   return (
@@ -28,9 +28,9 @@ export function JourneyShell({ step, title, subtitle, eyebrow, aside, children }
         <div className={styles.sidebar}>
           <div className={styles.projectBox}>
             <small>مشروعك</small>
-            <strong>{activity.nameAr} · {city}</strong>
-            <ProgressBar label="تقدم الرحلة" value={(done / 8) * 100} />
-            <small>أنجزت {done} من 8 خطوات</small>
+            <strong>{project.name} · {city}</strong>
+            <ProgressBar label="تقدم الرحلة" value={(done / journeySteps.length) * 100} />
+            <small>أنجزت {done} من {journeySteps.length} خطوات</small>
           </div>
           <ol>
             {journeySteps.map((item, index) => (
@@ -48,7 +48,7 @@ export function JourneyShell({ step, title, subtitle, eyebrow, aside, children }
 
         <div className={styles.content}>
           <header>
-            <small>{eyebrow ?? `الخطوة ${step} من 8`}</small>
+            <small>{eyebrow ?? `الخطوة ${step} من ${journeySteps.length}`}</small>
             <h1>{title}</h1>
             <p>{subtitle}</p>
           </header>

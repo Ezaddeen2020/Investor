@@ -3,7 +3,7 @@
 import { Card } from "@/components/ui/Card";
 import { DemoButton } from "@/components/ui/DemoButton";
 import { CardTitle, Note, Stat, Table } from "@/components/ui/Primitives";
-import { hiring, timeline, weeks } from "@/data/plan";
+import { timeline, weeks } from "@/data/plan";
 import { sum } from "@/lib/calc";
 import { formatNumber } from "@/lib/format";
 import { useProject } from "@/store/ProjectStore";
@@ -13,7 +13,8 @@ import plan from "./Plan.module.css";
 import styles from "./steps.module.css";
 
 export function PlanStep() {
-  const { totals, budget, costItems, excludedIds } = useProject();
+  const { staff: hiring, totals, budget, costItems, excludedIds } = useProject();
+  const marketing = costItems.find((i) => i.id === "marketing")?.amount ?? 0;
   const purchases = costItems.filter((i) => i.category === "equipment" && !excludedIds.includes(i.id));
   const staff = sum(hiring, (h) => h.count);
   const payroll = sum(hiring, (h) => h.count * h.salary);
@@ -24,7 +25,7 @@ export function PlanStep() {
       <Rows items={[
         { label: "معدات (توريد 10 أيام)", value: totals.equipment },
         { label: "رواتب أول شهر", value: payroll },
-        { label: "تسويق افتتاحي", value: 8000 },
+        { label: "تسويق افتتاحي", value: marketing },
       ]} />
       <Note><b>نصيحة وقت:</b> اطلب المعدات قبل انتهاء التراخيص بأسبوع لتوفّر أسبوعين من الإيجار الفارغ.</Note>
       <NextActions next="/journey/final" label="التالي: البيانات النهائية" cart="عرض سلة التكاليف" />
@@ -78,7 +79,7 @@ export function PlanStep() {
           <CardTitle title="خطة التوظيف والتدريب" />
           <Table head={["الوظيفة", "العدد", "الراتب الشهري"]}>
             {hiring.map((h) => (
-              <tr key={h.role}>
+              <tr key={h.id}>
                 <td>{h.role}</td>
                 <td>{h.count}</td>
                 <td>{formatNumber(h.salary)}{h.count > 1 && ` × ${h.count}`}</td>

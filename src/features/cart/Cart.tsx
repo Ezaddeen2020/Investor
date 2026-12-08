@@ -23,7 +23,7 @@ const categories: { id: CostCategory; label: string; color: string }[] = [
 ];
 
 export function Cart() {
-  const { costItems, excludedIds, setExcludedIds, setCustomItems, totals, budget, property, lease, city, activity } = useProject();
+  const { costItems, excludedIds, setExcludedIds, setCustomItems, totals, budget, property, lease, city, project } = useProject();
   const [filter, setFilter] = useState<Confidence | "all">("all");
   const [adding, setAdding] = useState(false);
   const [message, setMessage] = useState("");
@@ -65,7 +65,7 @@ export function Cart() {
       <header className={styles.head}>
         <div>
           <small>تقرير التكاليف المالية · المرجع MS-2026-00412 (مثال) · 7 ديسمبر 2026</small>
-          <h1>سلة التكاليف · {activity.nameAr} · {property.district} · {city}</h1>
+          <h1>سلة التكاليف · {project.name} · {property.district} · {city}</h1>
           <p>كل تكلفة في مشروعك باسمها ومبلغها وإجماليها. أزل علامة أي بند لتستبعده من الإجمالي.</p>
         </div>
         <div className={styles.buttons}>

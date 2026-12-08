@@ -5,32 +5,13 @@
 export type District = "الراجحي" | "العليا";
 export type Confidence = "confirmed" | "estimated";
 
-export interface Activity {
-  id: "cafe" | "specialty" | "qsr";
-  name: string;
-  nameAr: string;
-  capital: string;
-  area: string;
-  staff: string;
-  payback: string;
-  complexity: string;
-  requirements: string;
-  audience: string;
-}
-
-export interface Product {
+/** منتج اختاره المستثمر لمتطلب معيّن، بسعره وقت الاختيار */
+export interface SelectedItem {
   id: string;
   name: string;
   store: string;
   price: number;
-  oldPrice?: number;
-  sale?: boolean;
-  image?: string;
   link?: string;
-}
-
-/** منتج اختاره المستثمر لمتطلب معيّن، بسعره وقت الاختيار */
-export interface SelectedItem extends Product {
   fetchedAt: string;
   demo: boolean;
 }
@@ -64,8 +45,14 @@ export interface BusinessSetup {
   delivery: boolean;
 }
 
-/** المفتاح هو معرّف المتطلب */
-export type Selections = Record<string, SelectedItem | undefined>;
+/** منتج وعدده */
+export interface CartLine {
+  item: SelectedItem;
+  quantity: number;
+}
+
+/** المفتاح هو معرّف المتطلب، وقد يحتوي أكثر من منتج */
+export type EquipmentCart = Record<string, CartLine[]>;
 export type Quantities = Record<string, number>;
 
 export interface GovFee {

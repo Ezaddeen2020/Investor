@@ -48,3 +48,11 @@
   .compare > div, .side > div { padding: 12px 14px; box-shadow: var(--shadow); }
   .selectedBar { position: absolute; inset: auto 12px 48px; box-shadow: var(--shadow); }
 }
+
+/* مساحة المحل واللوحة الإعلانية */
+.space { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; gap: 16px; margin-bottom: 16px; padding: 16px 20px; }
+.space > div:not([role="group"]) { display: grid; }
+.space small { color: var(--muted); font-size: 0.8rem; }
+.space strong { font-size: 1.4rem; }
+@media (max-width: 800px) { .space { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .space { grid-template-columns: minmax(0, 1fr); } }

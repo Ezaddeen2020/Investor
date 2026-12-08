@@ -8,6 +8,7 @@ import { formatNumber, formatSAR } from "@/lib/format";
 import { useProject } from "@/store/ProjectStore";
 import { ConfidenceSplit, CostPanel, NextActions, Rows } from "./CostPanel";
 import { budgetRows } from "./costGroups";
+import { CafeOnly } from "./CafeOnly";
 import { JourneyShell } from "./JourneyShell";
 import styles from "./steps.module.css";
 
@@ -76,6 +77,7 @@ export function BudgetStep() {
         </Card>
       </div>
 
+      <CafeOnly what="الجدوى والتوصيات">
       <div className={styles.cards2}>
         <Card className={styles.stack}>
           <CardTitle title="الجدوى التأسيسية (اختيارية)" />
@@ -98,6 +100,7 @@ export function BudgetStep() {
           <Note><b>أثر التوفير:</b> خفض التكلفة 4.4% يرفع المتبقي من ميزانيتك إلى {formatSAR(remaining + 9800)}.</Note>
         </Card>
       </div>
+      </CafeOnly>
     </JourneyShell>
   );
 }

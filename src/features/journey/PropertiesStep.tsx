@@ -10,6 +10,7 @@ import { formatNumber } from "@/lib/format";
 import { useProject } from "@/store/ProjectStore";
 import { CostBox } from "./CostPanel";
 import { PropertyMap } from "./PropertyMap";
+import { ShopSpace } from "./ShopSpace";
 import { Stepper } from "./Stepper";
 import shell from "./Shell.module.css";
 import styles from "./Properties.module.css";
@@ -36,10 +37,10 @@ export function PropertiesStep() {
 
   return (
     <div className={`container ${shell.page}`}>
-      <Stepper current={3} />
+      <Stepper current={4} />
       <header className={styles.head}>
         <div>
-          <small>الخطوة 3 من 8 · استكشاف العقارات · {city}</small>
+          <small>الخطوة 4 من 8 · استكشاف العقارات · {city}</small>
           <h1>استكشف العقارات واختر موقعك</h1>
         </div>
         <div className={styles.filters}>
@@ -48,6 +49,8 @@ export function PropertiesStep() {
           <ChoiceGroup label="الحي" hideLabel value={district} onChange={setDistrict} options={["الكل", "الراجحي", "العليا"].map((v) => ({ value: v, label: v }))} />
         </div>
       </header>
+
+      <ShopSpace />
 
       <div className={styles.layout}>
         <div className={styles.list}>
@@ -73,7 +76,7 @@ export function PropertiesStep() {
                   <small>{p.street}</small>
                   <p><strong>{formatNumber(p.annualRent)}</strong> <small>ر.س / سنة</small></p>
                   <small>{formatNumber(p.pricePerMeter)} ر.س/م² · واجهة {p.frontage} م</small>
-                  <p className={styles.tags}><Badge>يصلح لمقهى</Badge><Badge tone="neutral">مواقف</Badge><Badge tone="neutral">تكييف مركزي</Badge></p>
+                  <p className={styles.tags}><Badge>تجاري</Badge><Badge tone="neutral">مواقف</Badge><Badge tone="neutral">تكييف مركزي</Badge></p>
                 </div>
                 <Button variant={selected ? "primary" : "outline"} className={styles.choose} onClick={() => setPropertyId(p.id)}>
                   {selected ? "✓ الموقع المختار" : "اختر هذا المحل"}
@@ -105,7 +108,7 @@ export function PropertiesStep() {
             </Card>
             </div>
             <div className={styles.side}>
-            <CostBox amount={totals.equipment + totals.rent} budget={budget} delta={`+${formatNumber(totals.rent)} إيجار`} />
+            <CostBox amount={totals.government + totals.equipment + totals.rent} budget={budget} delta={`+${formatNumber(totals.rent)} إيجار`} />
             <Card>
               <h2>طبقات الخريطة</h2>
               {layerNames.map((name) => (

@@ -8,13 +8,14 @@ import { districtStats } from "@/data/properties";
 import { formatNumber } from "@/lib/format";
 import { useProject } from "@/store/ProjectStore";
 import { ConfidenceSplit, CostPanel, NextActions, Rows } from "./CostPanel";
+import { CafeOnly } from "./CafeOnly";
 import { JourneyShell } from "./JourneyShell";
 import styles from "./steps.module.css";
 
 export function MarketStep() {
   const { property, totals, budget } = useProject();
   const stats = districtStats[property.district];
-  const confirmed = totals.equipment + totals.rent;
+  const confirmed = totals.government + totals.equipment + totals.rent;
   const cumulative = confirmed + totals.property;
   const hasSample = property.district === "الراجحي";
 
@@ -22,17 +23,18 @@ export function MarketStep() {
     <CostPanel amount={cumulative} budget={budget}>
       <ConfidenceSplit confirmed={confirmed} total={cumulative} />
       <Rows items={[
+        { label: "الرسوم الحكومية", value: totals.government },
         { label: "المعدات", value: totals.equipment },
         { label: "الإيجار السنوي", value: totals.rent },
         { label: "تكاليف العقار", value: totals.property },
       ]} />
       <Note><b>ملاحظة:</b> هذه الخطوة تحليلية ولا تضيف تكلفة.</Note>
-      <NextActions next="/journey/government" label="التالي: التأسيس الحكومي" cart="عرض سلة التكاليف" />
+      <NextActions next="/journey/budget" label="التالي: الميزانية والجدوى" cart="عرض سلة التكاليف" />
     </CostPanel>
   );
 
   return (
-    <JourneyShell step={4} title="دراسة السوق والمنافسين" subtitle="تحليل المنطقة قبل أن تلتزم بعقد الإيجار" aside={aside}>
+    <JourneyShell step={5} title="دراسة السوق والمنافسين" subtitle="تحليل المنطقة قبل أن تلتزم بعقد الإيجار" aside={aside}>
       <Card className={styles.between}>
         <p>
           <span className={styles.muted}>الموقع المرشح: </span>
@@ -41,6 +43,7 @@ export function MarketStep() {
         <Link href="/journey/properties" className={styles.link}>تغيير الموقع</Link>
       </Card>
 
+      <CafeOnly what="بيانات السوق والمنافسين">
       <div className={styles.cards4}>
         <Stat label="منافسون في 1 كم" value={stats.competitors} color="var(--danger)" />
         <Stat label="متوسط سعر اللاتيه" value="14 ر.س" hint="في نطاق 1 كم" />
@@ -101,6 +104,7 @@ export function MarketStep() {
       ) : (
         <Note>تفاصيل المنافسين في حي {property.district} غير متوفرة في البيانات التجريبية.</Note>
       )}
+      </CafeOnly>
     </JourneyShell>
   );
 }

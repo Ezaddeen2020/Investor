@@ -40,21 +40,24 @@
 .sort button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); }
 .retry { border: 0; background: none; color: var(--blue); font-weight: 700; text-decoration: underline; }
 
-/* ---------- المنتجات ---------- */
+/* ---------- المنتجات: ثلاثة أعمدة حتى في العرض الضيق ---------- */
 .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.product { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.product { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .chosen { border: 2px solid var(--navy); }
-.image { display: grid; place-items: center; aspect-ratio: 6 / 5; background: #f6f7f8; color: #9db0bc; }
-.image img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.image { position: relative; display: block; aspect-ratio: 6 / 5; background: #fff; }
+.image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sale { position: absolute; z-index: 1; top: 8px; inset-inline-end: 8px; padding-inline: 10px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.7rem; font-weight: 700; }
 .body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 12px 14px 14px; border-top: 1px solid var(--border); }
-.body h3 { display: -webkit-box; overflow: hidden; min-height: 3.2em; color: var(--blue); font-size: 0.92rem; line-height: 1.6; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.body h3 { display: -webkit-box; overflow: hidden; min-height: 3.2em; color: var(--blue); font-size: 0.92rem; line-height: 1.6; overflow-wrap: anywhere; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .price { font-size: 1.15rem; font-weight: 700; }
-.meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; font-size: 0.78rem; }
-.meta span { display: flex; align-items: center; gap: 6px; overflow: hidden; color: var(--muted); white-space: nowrap; }
+.price s { display: inline-block; margin-inline-start: 8px; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
+.onSale { color: #12783c; }
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; margin-top: auto; font-size: 0.78rem; }
+.meta span { display: flex; align-items: center; gap: 6px; color: var(--muted); }
 .meta i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
-.meta b { white-space: nowrap; }
 .body button { min-height: 44px; padding-inline: 8px; }
-.skeleton { min-height: 340px; border-radius: var(--radius); background: var(--tint); }
+.skeleton { min-height: 280px; border-radius: var(--radius); background: var(--tint); }
+.google { justify-self: start; padding: 12px 24px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 700; }
 
 /* ---------- اللوحة الجانبية ---------- */
 .panel { display: grid; gap: 14px; padding: 20px; box-shadow: var(--shadow); }
@@ -73,12 +76,8 @@
 @media (max-width: 760px) {
   .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .requirements ol { grid-template-columns: minmax(0, 1fr); }
-  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 480px) {
-  .products { grid-template-columns: minmax(0, 1fr); }
-}
 
 /* ضبط المطابقة مع التصميم */
 .section { min-height: 142px; padding: 16px 18px; }
@@ -107,14 +106,26 @@
   .requirement strong { font-size: 0.76rem; }
 }
 
-/* التخفيضات */
-.image { position: relative; }
-.sale { position: absolute; top: 8px; inset-inline-end: 8px; padding-inline: 10px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 0.7rem; font-weight: 700; }
-.onSale { color: #12783c; }
-.price s { margin-inline-start: 8px; color: var(--muted); font-size: 0.75rem; font-weight: 400; }
 
-/* ارتفاع ثابت للصور مهما كانت أبعادها */
-.image img { position: absolute; inset: 0; }
+/* العرض الضيق: نصغّر محتوى البطاقة */
+@media (max-width: 600px) {
+  .products { gap: 6px; }
+  .body { gap: 4px; padding: 6px; }
+  .body h3 { font-size: 0.7rem; }
+  .price { font-size: 0.78rem; }
+  .price s { margin: 0; display: block; font-size: 0.65rem; }
+  .meta { font-size: 0.65rem; }
+  .body button { min-height: 40px; padding-inline: 2px; font-size: 0.66rem; line-height: 1.4; }
+  .sale { top: 4px; inset-inline-end: 4px; padding-inline: 5px; font-size: 0.6rem; }
+}
 
-/* شارة التخفيض فوق الصورة */
-.sale { z-index: 1; }
+/* عدد كل منتج */
+.counter { display: grid; grid-template-columns: 1fr minmax(0, 1.4fr) 1fr; gap: 4px; }
+.counter button, .body .counter button { min-height: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--navy); color: #fff; font-size: 1.2rem; }
+.counter input { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 12px; font: inherit; font-weight: 700; text-align: center; appearance: textfield; }
+.counter input::-webkit-inner-spin-button { appearance: none; }
+.body .remove { min-height: 0; border: 0; background: none; color: var(--danger); font-size: 0.8rem; }
+.chosenList { padding: 12px 16px; font-size: 0.85rem; }
+.chosenList li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding-block: 6px; border-bottom: 1px solid var(--border); }
+.chosenList small { display: block; color: var(--muted); }
+.chosenList button { border: 0; background: none; color: var(--danger); font-size: 1.2rem; }

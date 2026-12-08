@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Dashboard } from "@/features/project/Dashboard";
+import { ProjectPicker } from "@/features/project/ProjectPicker";
 
 export const metadata: Metadata = { title: "اختيار المشروع" };
 
 export default function MyProjectPage() {
-  return <Dashboard />;
+  return <ProjectPicker />;
 }

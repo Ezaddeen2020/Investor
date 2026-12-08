@@ -1,83 +1,110 @@
 "use client";
 
-import { Button, ButtonLink } from "@/components/ui/Button";
+import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { ChoiceGroup } from "@/components/ui/Controls";
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { CardTitle, Note, Table } from "@/components/ui/Primitives";
-import { activities } from "@/data/activities";
-import { formatNumber } from "@/lib/format";
+import { Icon } from "@/components/ui/Icon";
+import { Badge, CardTitle, Note, Table } from "@/components/ui/Primitives";
+import { governmentFees, sum } from "@/lib/calc";
+import { formatNumber, formatSAR } from "@/lib/format";
 import { useProject } from "@/store/ProjectStore";
-import type { Activity } from "@/types";
+import type { BusinessSetup } from "@/types";
+import { CostPanel, NextActions, Rows } from "./CostPanel";
 import { JourneyShell } from "./JourneyShell";
 import styles from "./steps.module.css";
 
-const icons: Record<Activity["id"], IconName> = { cafe: "cup", specialty: "dripper", qsr: "burger" };
-
-const compareRows: { label: string; key: keyof Activity }[] = [
-  { label: "رأس المال التقديري", key: "capital" },
-  { label: "المساحة المناسبة", key: "area" },
-  { label: "عدد العاملين", key: "staff" },
-  { label: "فترة الاسترداد", key: "payback" },
-  { label: "التعقيد التشغيلي", key: "complexity" },
-  { label: "أبرز الاشتراطات", key: "requirements" },
-  { label: "الجمهور الأنسب", key: "audience" },
-];
-
 export function DiscoverStep() {
-  const { activity, setActivityId, city, setCity, budget, setBudget, experience, setExperience } = useProject();
+  const {
+    project, city, setCity, budget, setBudget, experience, setExperience,
+    setup, setSetup, property,
+  } = useProject();
 
-  const profile = (
-    <Card className={styles.stack}>
-      <CardTitle title="ملف المستثمر" subtitle="3 أسئلة تساعدنا نخصّص لك المسار" />
-      <ChoiceGroup label="المدينة" value={city} onChange={setCity} options={["تبوك", "الرياض", "جدة"].map((v) => ({ value: v, label: v }))} />
-      <label className={styles.range}>
-        <span>الميزانية التقريبية</span>
-        <strong>{formatNumber(budget)} ر.س</strong>
-        <input type="range" min={100_000} max={700_000} step={10_000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} />
-      </label>
-      <ChoiceGroup label="خبرتك" value={experience} onChange={setExperience} options={["مبتدئ", "لدي تجربة", "خبير"].map((v) => ({ value: v, label: v }))} />
-      <Note><b>المستشار:</b> بميزانيتك ومدينتك أرشّح لك Specialty Coffee، لأن رأس المال يناسبه وتنافسه أقل.</Note>
-      <ButtonLink href="/journey/requirements">التالي: فهم المتطلبات</ButtonLink>
-    </Card>
+  const fees = governmentFees(setup, property.area);
+  const total = sum(fees, (f) => f.amount);
+  const count = fees.filter((f) => f.amount > 0).length;
+  const amountOf = (...ids: string[]) => sum(fees.filter((f) => ids.includes(f.id)), (f) => f.amount);
+  const set = <K extends keyof BusinessSetup>(key: K) => (value: BusinessSetup[K]) => setSetup({ ...setup, [key]: value });
+  const entityName = setup.entity === "company" ? "شركة" : "مؤسسة فردية";
+
+  const aside = (
+    <CostPanel title="إجمالي الرسوم الحكومية" amount={total} hint={`${count} إجراءات · ${entityName}`}>
+      <Rows items={[
+        { label: "وزارة التجارة", value: amountOf("name", "cr", "contract") },
+        { label: "الغرفة التجارية", value: amountOf("chamber") },
+        { label: "أمانة تبوك (بلدية ولوحات)", value: amountOf("municipal", "sign") },
+        { label: "الدفاع المدني", value: amountOf("civil") },
+        { label: "الصحة والتصاريح الأخرى", value: amountOf("health", "permits") },
+      ]} />
+      <p className={styles.muted}>المدة المتوقعة: <b>7 – 10 أيام عمل</b> · {count} إجراءات مطلوبة</p>
+      <NextActions next="/journey/requirements" label="التالي: متطلبات المشروع" cart="عرض سلة التكاليف" />
+    </CostPanel>
   );
 
   return (
-    <JourneyShell step={1} title="اكتشف فكرة نشاطك" subtitle="افهم الفرق بين الأنشطة قبل أن تختار" aside={profile}>
-      <div className={styles.cards3}>
-        {activities.map((item) => {
-          const selected = item.id === activity.id;
-          return (
-            <Card key={item.id} className={`${styles.activity} ${selected ? styles.selected : ""}`}>
-              <div className={styles.art} aria-hidden="true">
-                {item.id === "specialty" && <em>مرشّح لك</em>}
-                <Icon name={icons[item.id]} size={52} />
-              </div>
-              <h2>{item.name}</h2>
-              <small>{item.nameAr}</small>
-              <strong>{item.capital} <small>ر.س</small></strong>
-              <small>{item.area} · {item.staff} عاملين</small>
-              <Button variant={selected ? "primary" : "outline"} aria-pressed={selected} onClick={() => setActivityId(item.id)}>
-                {selected ? "✓ النشاط المختار" : "اختر هذا النشاط"}
-              </Button>
-            </Card>
-          );
-        })}
-      </div>
+    <JourneyShell step={1} title="اكتشاف النشاط والتأسيس" subtitle="تعرّف على مشروعك المختار وإجراءاته الحكومية ورسومها" aside={aside}>
+      <Card className={styles.between}>
+        <div className={styles.row}>
+          <Icon name={project.icon} size={44} />
+          <div>
+            <small className={styles.muted}>مشروعك المختار</small>
+            <h2>{project.name}</h2>
+            <p className={styles.muted}>{project.description}</p>
+          </div>
+        </div>
+        <Link href="/my-project" className={styles.link}>تغيير المشروع</Link>
+      </Card>
+
+      <Card className={styles.stack}>
+        <CardTitle title="ملف المستثمر" subtitle="3 أسئلة تساعدنا نخصّص لك المسار" />
+        <ChoiceGroup label="المدينة" value={city} onChange={setCity} options={["تبوك", "الرياض", "جدة"].map((v) => ({ value: v, label: v }))} />
+        <label className={styles.range}>
+          <span>الميزانية التقريبية</span>
+          <strong>{formatNumber(budget)} ر.س</strong>
+          <input type="range" min={100_000} max={700_000} step={10_000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} />
+        </label>
+        <ChoiceGroup label="خبرتك" value={experience} onChange={setExperience} options={["مبتدئ", "لدي تجربة", "خبير"].map((v) => ({ value: v, label: v }))} />
+      </Card>
+
+      <Card className={styles.stack}>
+        <CardTitle title="التأسيس الحكومي والقانوني" subtitle="غيّر بيانات منشأتك وشاهد كل رسم يُحسب أمامك" />
+        <div className={styles.cards2}>
+          <ChoiceGroup label="نوع المنشأة" value={setup.entity} onChange={set("entity")} options={[{ value: "individual", label: "مؤسسة فردية" }, { value: "company", label: "شركة" }]} />
+          <ChoiceGroup label="اشتراك الغرفة التجارية" value={setup.chamber} onChange={set("chamber")} options={[{ value: true, label: "مطلوب" }, { value: false, label: "غير مطلوب" }]} />
+          <div role="group" aria-label="تصاريح إضافية">
+            <p className={styles.muted}>تصاريح إضافية يفرضها النشاط</p>
+            <div className={styles.row}>
+              <label><input type="checkbox" checked={setup.outdoorSeating} onChange={(e) => set("outdoorSeating")(e.target.checked)} /> جلسات خارجية +800</label>
+              <label><input type="checkbox" checked={setup.delivery} onChange={(e) => set("delivery")(e.target.checked)} /> توصيل طلبات +300</label>
+            </div>
+          </div>
+        </div>
+      </Card>
 
       <Card>
-        <CardTitle title="قارن بين الأنشطة" subtitle="أرقام تقديرية للسوق السعودي، وتُخصَّص لك في الخطوات التالية" />
-        <Table head={["", ...activities.map((a) => a.name)]}>
-          {compareRows.map((row) => (
-            <tr key={row.key}>
-              <th scope="row">{row.label}</th>
-              {activities.map((a) => (
-                <td key={a.id} className={a.id === activity.id ? styles.highlight : undefined}>{a[row.key]}</td>
-              ))}
+        <CardTitle title="الرسوم المحسوبة لمنشأتك" subtitle="الرسوم من جداول الجهات المعلنة · أرقام تقديرية" />
+        <Table head={["الإجراء والجهة", "طريقة الحساب", "الرسوم (ر.س)", "المدة"]}>
+          {fees.map((fee) => (
+            <tr key={fee.id} className={fee.amount ? undefined : styles.dimmed}>
+              <td><b>{fee.name}</b><small>{fee.authority}</small></td>
+              <td>{fee.method}</td>
+              <td><b>{formatNumber(fee.amount)}</b></td>
+              <td><Badge tone={fee.amount ? "info" : "neutral"}>{fee.duration}</Badge></td>
             </tr>
           ))}
+          <tr>
+            <td colSpan={2}><b>إجمالي الرسوم الحكومية</b></td>
+            <td colSpan={2} className={styles.big}>{formatSAR(total)}</td>
+          </tr>
         </Table>
       </Card>
+      <Note>
+        الشهادات الصحية تعتمد على فريق العمل في{" "}
+        <Link href="/journey/staff" className={styles.link}>صفحة الموظفين</Link>.
+        <br />
+        رخصة البلدية ورسوم اللوحة تعتمدان على مساحة المحل واللوحة، وتحددهما في{" "}
+        <Link href="/journey/properties" className={styles.link}>استكشاف العقارات</Link>.
+      </Note>
+      <Note><b>تنبيه:</b> المنصة إرشادية ولا تُصدر التراخيص. تُنفَّذ الإجراءات في بوابات الجهات الرسمية. الرسوم قابلة للتغيير بقرار الجهة.</Note>
     </JourneyShell>
   );
 }
