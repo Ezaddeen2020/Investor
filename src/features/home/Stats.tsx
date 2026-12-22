@@ -9,7 +9,7 @@ const stats = [
 
 export function Stats() {
   return (
-    <section className={`container ${styles.stats}`} aria-label="المنصة بالأرقام">
+    <section className={`container ${styles.stats} reveal`} aria-label="المنصة بالأرقام">
       {stats.map((stat) => (
         <div key={stat.label}>
           <strong dir="ltr">{stat.value}</strong>

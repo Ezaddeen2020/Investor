@@ -9,7 +9,7 @@ export function JourneyOverview() {
       <SectionHeading title="رحلة واضحة من 8 خطوات" subtitle="كل خطوة تُنتج قراراً يُحفظ في ملف مشروعك" />
       <ol className={styles.steps}>
         {journeySteps.map((step, index) => (
-          <li key={step.title}>
+          <li key={step.title} className="reveal reveal-right">
             <Card className={styles.step}>
               <span className={styles.number}>{index + 1}</span>
               <h3>{step.title}</h3>

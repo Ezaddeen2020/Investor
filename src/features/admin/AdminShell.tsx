@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/ui/Icon";
@@ -22,7 +23,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className={styles.shell}>
       <nav className={styles.sidebar} aria-label="أقسام الإدارة">
         <Link href="/" className={styles.brand}>
-          <span><Icon name="trend" /></span>
+          <span><Image src="/logo/logo.png" alt="" width={40} height={40} /></span>
           <span><b>مستثمر</b><small>لوحة الإدارة</small></span>
         </Link>
         <ul>

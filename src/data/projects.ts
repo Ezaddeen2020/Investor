@@ -30,6 +30,8 @@ export type ProjectTemplate = {
   setup: BusinessSetup;
   /** عدد المقاعد للمشاريع التي فيها طاولات */
   seats?: number;
+  /** مساحة المحل المناسبة للمشروع بالمتر المربع (تقديرية) */
+  shopArea: { min: number; max: number };
   sections: Section[];
   fitout: FixedCost[];
   /** يجب أن تبقى المعرفات reserve و materials و marketing */
@@ -77,6 +79,7 @@ export const projects: ProjectTemplate[] = [
     propertyId: "r80",
     setup: setup(4, 6),
     seats: 24,
+    shopArea: { min: 40, max: 90 },
     sections: [
       {
         id: "devices",
@@ -123,6 +126,7 @@ export const projects: ProjectTemplate[] = [
     propertyId: "o110",
     setup: setup(8, 8),
     seats: 40,
+    shopArea: { min: 80, max: 200 },
     sections: [
       {
         id: "kitchen",
@@ -166,6 +170,7 @@ export const projects: ProjectTemplate[] = [
     budget: 180_000,
     propertyId: "r70",
     setup: setup(3, 4),
+    shopArea: { min: 30, max: 80 },
     sections: [
       {
         id: "devices",

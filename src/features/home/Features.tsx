@@ -18,7 +18,7 @@ export function Features() {
       <SectionHeading title="لماذا يعود المستثمر إلى مستثمر؟" subtitle="لأن مشروعك لا ينتهي بآخر صفحة، بل يبقى ملفاً حياً يتحدّث" />
       <ul className={styles.features}>
         {features.map((feature) => (
-          <li key={feature.title}>
+          <li key={feature.title} className="reveal reveal-right">
             <Card className={styles.feature}>
               <span className={styles.icon}>
                 <Icon name={feature.icon} />

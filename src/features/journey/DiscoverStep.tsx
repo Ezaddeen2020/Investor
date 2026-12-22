@@ -15,7 +15,7 @@ import styles from "./steps.module.css";
 
 export function DiscoverStep() {
   const {
-    project, city, setCity, budget, setBudget, experience, setExperience,
+    project, city, budget, setBudget, experience, setExperience,
     setup, setSetup, property,
   } = useProject();
 
@@ -56,7 +56,11 @@ export function DiscoverStep() {
 
       <Card className={styles.stack}>
         <CardTitle title="ملف المستثمر" subtitle="3 أسئلة تساعدنا نخصّص لك المسار" />
-        <ChoiceGroup label="المدينة" value={city} onChange={setCity} options={["تبوك", "الرياض", "جدة"].map((v) => ({ value: v, label: v }))} />
+        <div>
+          <p className={styles.muted}>المدينة</p>
+          <p className={styles.big}>{city}</p>
+          <small className={styles.muted}>المنصة متاحة حالياً في تبوك فقط.</small>
+        </div>
         <label className={styles.range}>
           <span>الميزانية التقريبية</span>
           <strong>{formatNumber(budget)} ر.س</strong>

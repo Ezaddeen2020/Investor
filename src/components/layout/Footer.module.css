@@ -12,7 +12,10 @@
 }
 
 .grid h2 {
-  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
 }
 
 .grid h3 {

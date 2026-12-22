@@ -6,7 +6,7 @@ const placeholders = ["[شعار الجهة المعتمِدة]", "[رقم تر�
 export function Trust() {
   return (
     <section className="container">
-      <Card className={styles.trust}>
+      <Card className={`${styles.trust} reveal`}>
         <div>
           <h2>منصة موثوقة ومعتمدة</h2>
           <p>

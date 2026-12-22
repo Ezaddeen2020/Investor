@@ -23,11 +23,8 @@
 .brand > span:first-child {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  background: var(--gold);
-  color: var(--ink);
+  width: 44px;
+  height: 44px;
 }
 
 .brand small,

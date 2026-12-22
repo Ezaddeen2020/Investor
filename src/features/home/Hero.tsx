@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section className={styles.hero}>
       <div className={`container ${styles.grid}`}>
-        <div>
+        <div className="enter">
           <span className={styles.pill}>رحلة من 8 خطوات · مجانية للبدء</span>
           <h1>
             من فكرة مشروعك إلى الافتتاح،
@@ -32,7 +32,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className={styles.card}>
+        <div className={`${styles.card} enter enter-late`}>
           <div className={styles.cardHead}>
             <span>{title}</span>
             {total <= budget && <span className={styles.badge}>ضمن الميزانية</span>}

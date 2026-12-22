@@ -124,7 +124,7 @@ export function FinalStep() {
               ))}
           </Table>
         </div>
-        <div className={styles.cards4}>
+        <div className={`${styles.cards4} ${final.actions}`}>
           <Button onClick={() => window.print()}>تحميل التقرير الموثّق PDF</Button>
           <DemoButton variant="outline">شارك مع شريك</DemoButton>
           <DemoButton variant="outline">اطلب تمويلاً</DemoButton>

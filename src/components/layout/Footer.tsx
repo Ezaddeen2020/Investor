@@ -1,3 +1,4 @@
+import Image from "next/image";
 import styles from "./Footer.module.css";
 
 const columns = [
@@ -11,7 +12,10 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div>
-          <h2>مستثمر</h2>
+          <h2>
+            <Image src="/logo/logo.png" alt="" width={36} height={36} />
+            مستثمر
+          </h2>
           <p>
             منصة إرشادية تساعد المستثمر على فهم تكلفة مشروعه وخطواته. لا تُصدر التراخيص، وتحيلك
             للبوابات الرسمية عند التنفيذ.
